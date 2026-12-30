@@ -40,7 +40,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.67.0",
-    "react-joyride": "^2.9.3",
     "recharts": "^2.12.7",
     "resend": "^6.5.2",
     "tailwind-merge": "^2.5.2",

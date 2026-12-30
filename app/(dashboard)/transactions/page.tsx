@@ -24,9 +24,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { isPWA } from "@/lib/pwa-utils"
 import Link from "next/link"
-import Joyride, { CallBackProps, STATUS } from "react-joyride"
+import { PageTour } from "@/components/tour/page-tour"
 import { useTour } from "@/contexts/TourContext"
-import { transactionsTour, transactionsMobileTour, getDesktopStyles, getMobileStyles } from "@/lib/tours"
+import { transactionsTour, transactionsMobileTour } from "@/lib/tours"
 import { useOffline } from "@/lib/hooks/use-offline"
 import { v4 as uuidv4 } from "uuid"
 
@@ -62,14 +62,6 @@ export default function TransactionsPage() {
       return () => clearTimeout(timer)
     }
   }, [isLoading, isTourCompleted, startTour])
-
-  const handleJoyrideCallback = (data: CallBackProps) => {
-    const { status } = data
-    const finishedStatuses: string[] = [STATUS.FINISHED, STATUS.SKIPPED]
-    if (finishedStatuses.includes(status as string)) {
-      stopTour()
-    }
-  }
 
   const fetchTransactions = async () => {
     try {
@@ -209,22 +201,7 @@ export default function TransactionsPage() {
   if (isMobileApp) {
     return (
       <>
-        <Joyride
-          steps={transactionsMobileTour}
-          run={runTour}
-          continuous
-          showProgress
-          showSkipButton
-          callback={handleJoyrideCallback}
-          styles={getMobileStyles()}
-          locale={{
-            back: "Back",
-            close: "Close",
-            last: "Finish",
-            next: "Next",
-            skip: "Skip",
-          }}
-        />
+        {runTour && <PageTour steps={transactionsMobileTour} onFinish={stopTour} />}
 
         <div className="space-y-4 animate-in fade-in-50 duration-500">
           {/* Header */}
@@ -308,22 +285,7 @@ export default function TransactionsPage() {
   // Web View
   return (
     <>
-      <Joyride
-        steps={transactionsTour}
-        run={runTour}
-        continuous
-        showProgress
-        showSkipButton
-        callback={handleJoyrideCallback}
-        styles={getDesktopStyles()}
-        locale={{
-          back: "Back",
-          close: "Close",
-          last: "Finish",
-          next: "Next",
-          skip: "Skip",
-        }}
-      />
+      {runTour && <PageTour steps={transactionsTour} onFinish={stopTour} />}
 
       <div className="space-y-6 animate-in fade-in-50 duration-500">
         {/* Header */}

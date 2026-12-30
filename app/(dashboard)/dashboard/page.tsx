@@ -30,9 +30,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { isPWA } from "@/lib/pwa-utils"
 import Link from "next/link"
-import Joyride, { CallBackProps, STATUS } from "react-joyride"
+import { PageTour } from "@/components/tour/page-tour"
 import { useTour } from "@/contexts/TourContext"
-import { dashboardTour, getDesktopStyles, getMobileStyles } from "@/lib/tours"
+import { dashboardTour } from "@/lib/tours"
 import { useWidgetPreferences } from "@/hooks/use-widget-preferences"
 import { WidgetSettingsDialog } from "@/components/dashboard/widget-settings-dialog"
 import {
@@ -86,14 +86,6 @@ export default function DashboardPage() {
       return () => clearTimeout(timer)
     }
   }, [isLoading, isTourCompleted, startTour])
-
-  const handleJoyrideCallback = (data: CallBackProps) => {
-    const { status } = data
-    const finishedStatuses: string[] = [STATUS.FINISHED, STATUS.SKIPPED]
-    if (finishedStatuses.includes(status as string)) {
-      stopTour()
-    }
-  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -213,22 +205,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Joyride
-        steps={dashboardTour}
-        run={runTour}
-        continuous
-        showProgress
-        showSkipButton
-        callback={handleJoyrideCallback}
-        styles={isMobileApp ? getMobileStyles() : getDesktopStyles()}
-        locale={{
-          back: "Back",
-          close: "Close",
-          last: "Finish",
-          next: "Next",
-          skip: "Skip",
-        }}
-      />
+      {runTour && <PageTour steps={dashboardTour} onFinish={stopTour} />}
 
       <div className="space-y-8 animate-in fade-in-50 duration-500">
         {/* Header */}
