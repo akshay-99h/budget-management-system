@@ -68,7 +68,7 @@ export default function LandingPage() {
     {
       icon: Shield,
       title: "Secure & Private",
-      description: "Your data is encrypted and stored securely. Complete privacy guaranteed.",
+      description: "Sign in to access your budgeting workspace and manage your own records.",
       color: "text-red-500",
       bgColor: "bg-red-500/10",
     },
@@ -85,7 +85,7 @@ export default function LandingPage() {
     "100% Free Forever",
     "No Credit Card Required",
     "Works Offline",
-    "Data Stored Locally",
+    "Account-Based Workspace",
     "Export Your Data Anytime",
     "Mobile Friendly",
   ]
@@ -129,9 +129,9 @@ export default function LandingPage() {
                 <Wallet className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-white via-white to-white/80 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-white via-white to-white/80 bg-clip-text text-transparent">
                   Budget 2025
-                </h1>
+                </span>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -282,9 +282,9 @@ export default function LandingPage() {
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10">
                     <Lock className="h-6 w-6 text-blue-500" />
                   </div>
-                  <h3 className="mb-3 text-2xl font-semibold text-white">Bank-Level Security</h3>
+                  <h3 className="mb-3 text-2xl font-semibold text-white">Account Access</h3>
                   <p className="text-slate-400">
-                    Your financial data is encrypted and stored securely. We use industry-standard security practices to protect your information.
+                    Your budget, transactions, and reports are available after you sign in to your account.
                   </p>
                 </CardContent>
               </Card>
@@ -295,7 +295,7 @@ export default function LandingPage() {
                   </div>
                   <h3 className="mb-3 text-2xl font-semibold text-white">Your Data, Your Control</h3>
                   <p className="text-slate-400">
-                    All your data is stored locally in MongoDB. Export your data anytime, or delete it completely. You're in full control.
+                    Export your records from Reports or remove your account’s budget data from Settings.
                   </p>
                 </CardContent>
               </Card>

@@ -119,3 +119,10 @@ npm start
 
 This project is for personal use.
 
+
+
+## Vercel
+
+Set `NEXT_PUBLIC_SITE_URL` to the deployed production origin if using a custom domain. The site falls back to the Vercel production project URL. Only `/landing` appears in the sitemap. Account and finance pages are marked `noindex`, and preview deployments also mark the landing page `noindex`.
+
+The authenticated app requires `MONGODB_URI` and an Auth.js `AUTH_SECRET`. Keep production and preview database credentials separate. Vercel sends `CRON_SECRET` to the scheduled recurring-job endpoint. The endpoint refuses requests with a wrong secret. If the secret is not set, the job still runs but is not protected, so set it. Configure mail credentials only for deployments that send reminders.
