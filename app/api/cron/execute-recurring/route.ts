@@ -42,7 +42,10 @@ export async function POST(request: Request) {
     const authHeader = request.headers.get("authorization")
     const cronSecret = process.env.CRON_SECRET
 
-    if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+    // Without a secret the daily job still runs, but anyone can trigger it.
+    // Set CRON_SECRET in Vercel to close this.
+    if (!cronSecret) console.warn("CRON_SECRET is not set, so this job is not protected.")
+    if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
@@ -183,17 +186,19 @@ export async function POST(request: Request) {
       }
     }
 
+    if (errors.length > 0) console.error("Recurring job failures", errors)
+
     return NextResponse.json({
       success: true,
       executedAt: new Date().toISOString(),
       subscriptionsExecuted: totalSubscriptionsExecuted,
       sipsExecuted: totalSIPsExecuted,
-      totalUsers: users.length,
-      errors: errors.length > 0 ? errors : undefined,
+      failures: errors.length,
     })
   } catch (error: any) {
+    console.error("Recurring job failed", error)
     return NextResponse.json(
-      { error: error.message || "Internal server error" },
+      { error: "Internal server error" },
       { status: 500 }
     )
   }

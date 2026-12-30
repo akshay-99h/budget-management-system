@@ -283,7 +283,7 @@ export default function BankAccountsPage() {
                         balance: parseFloat(e.target.value) || 0,
                       })
                     }
-                    disabled={editingAccount && !allowBalanceEdit}
+                    disabled={!!editingAccount && !allowBalanceEdit}
                     required={!editingAccount}
                     className={editingAccount && !allowBalanceEdit ? "bg-muted cursor-not-allowed" : ""}
                   />
