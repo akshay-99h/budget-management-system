@@ -25,7 +25,7 @@ export function PageTour({ steps, onFinish }: { steps: TourStep[]; onFinish: () 
   return (
     <Dialog open modal={false} onOpenChange={(open) => { if (!open) onFinish() }}>
       <DialogContent
-        className="top-auto bottom-20 z-[60] w-[calc(100%-2rem)] translate-y-0 rounded-xl sm:bottom-6"
+        className="top-4 z-[60] w-[calc(100%-2rem)] translate-y-0 rounded-xl sm:top-auto sm:bottom-6"
         onInteractOutside={(event) => event.preventDefault()}
       >
         <DialogTitle>Page tour</DialogTitle>
