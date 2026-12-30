@@ -39,11 +39,10 @@ function calculateNextExecutionDate(
 
 export async function POST(request: Request) {
   try {
-    // Optional: Add authentication header check for security
     const authHeader = request.headers.get("authorization")
     const cronSecret = process.env.CRON_SECRET
 
-    if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
@@ -200,7 +199,7 @@ export async function POST(request: Request) {
   }
 }
 
-// Allow GET for testing (remove in production or add auth)
+// Vercel Cron calls the authenticated GET handler.
 export async function GET(request: Request) {
   return POST(request)
 }

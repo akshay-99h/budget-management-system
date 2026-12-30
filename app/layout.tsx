@@ -8,7 +8,8 @@ import { RegisterSW } from "./register-sw"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Budget 2025 - Personal Budget Manager",
+  title: "Budget 2025 | Personal Budget Manager",
+  robots: { index: false, follow: false },
   description: "Manage your personal budget, track expenses, monitor loans, SIP investments, stocks, and bank accounts",
   manifest: "/manifest.json",
   appleWebApp: {
