@@ -129,9 +129,9 @@ export default function LandingPage() {
                 <Wallet className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-white via-white to-white/80 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-white via-white to-white/80 bg-clip-text text-transparent">
                   Budget 2025
-                </h1>
+                </span>
               </div>
             </div>
             <div className="flex items-center gap-4">
